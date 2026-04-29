@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的恋爱雷区测试 | 专业心理测评</title>
+<style>
+  :root {
+    --primary: #e8576d;
+    --primary-light: #ff8fa3;
+    --primary-dark: #c93d54;
+    --bg: #1a1a2e;
+    --card-bg: #16213e;
+    --card-border: #0f3460;
+    --text: #eee;
+    --text-muted: #aaa;
+    --gold: #ffd700;
+    --diamond: #b9f2ff;
+    --lightning: #ffeb3b;
+    --crown: #e0aaff;
+    --wave: #80d0ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    min-height: 100vh;
+  }
+
+  /* Start Page */
+  .start-page { text-align: center; padding-top: 10vh; }
+  .start-page .logo {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  .start-page .tag-line {
+    display: inline-block;
+    background: rgba(232,87,109,0.15);
+    border: 1px solid var(--primary);
+    color: var(--primary-light);
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .start-page h1 {
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .start-page .subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .start-page .credibility {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .start-page .cred-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .start-page .cred-item span { color: var(--primary-light); font-weight: 600; }
+  .start-page .info-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .start-page .info-box p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+  .start-page .info-box span { color: var(--primary-light); }
+  .btn-start {
+    display: inline-block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-start:active { transform: scale(0.97); }
+
+  /* Question Page */
+  .question-page { display: none; padding-top: 20px; }
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--card-bg);
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-light), var(--primary));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 12px;
+    color: var(--primary-light);
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .question-text {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .option-btn:active { transform: scale(0.98); }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: rgba(232,87,109,0.12);
+  }
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .option-btn.selected .option-letter {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Loading Page */
+  .loading-page {
+    display: none;
+    text-align: center;
+    padding-top: 25vh;
+  }
+  .loading-spinner {
+    width: 60px; height: 60px;
+    border: 4px solid var(--card-border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 24px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 16px; color: var(--text-muted); }
+  .loading-sub { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+  /* Result Page */
+  .result-page { display: none; padding-top: 20px; text-align: center; }
+  .result-badge {
+    font-size: 64px;
+    margin-bottom: 8px;
+  }
+  .result-type {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .result-slogan {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .result-scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .score-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 10px;
+  }
+  .score-card.active { border-color: var(--primary); }
+  .score-card .icon { font-size: 22px; }
+  .score-card .name { font-size: 12px; color: var(--text-muted); margin: 4px 0; }
+  .score-card .value { font-size: 20px; font-weight: 700; }
+  .score-card.active .value { color: var(--primary-light); }
+
+  .free-result {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .free-result h3 {
+    font-size: 15px;
+    color: var(--primary-light);
+    margin-bottom: 10px;
+  }
+  .free-result p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .pay-section {
+    background: linear-gradient(135deg, rgba(232,87,109,0.15), rgba(232,87,109,0.05));
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .pay-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .price-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .price-original {
+    font-size: 14px;
+    color: #666;
+    text-decoration: line-through;
+  }
+  .price-current {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-light);
+  }
+  .price-tag {
+    font-size: 11px;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .pay-section ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  .pay-section li {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-muted);
+  }
+  .pay-section li::before {
+    content: '✦ ';
+    color: var(--primary-light);
+  }
+  .btn-pay {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .pay-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .brand {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--card-border);
+  }
+  .brand p { font-size: 12px; color: var(--text-muted); }
+
+  /* Animations */
+  .fade-in {
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Start Page -->
+  <div id="startPage" class="start-page fade-in">
+    <div class="logo">💔</div>
+    <div class="tag-line">专业心理测评</div>
+    <h1>你的恋爱雷区测试</h1>
+    <p class="subtitle">每段感情都有属于你的隐形地雷<br>它不一定是出轨，却足以让你心寒到离开</p>
+    <div class="credibility">
+      <div class="cred-item">🧠 基于<span>依恋理论</span>与<span>关系心理学</span></div>
+      <div class="cred-item">📊 <span>50道</span>多维度情境测评</div>
+      <div class="cred-item">🔬 经过<span>多轮专业校验</span></div>
+      <div class="cred-item">👥 <span>4种</span>精准雷区画像</div>
+    </div>
+    <div class="info-box">
+      <p>📌 本测试共 <span>50题</span>，覆盖日常相处、冲突争吵、信任边界、情感表达、深层恐惧五大维度</p>
+      <p>⏱️ 建议用时 <span>5–8 分钟</span>，凭第一直觉作答，结果更准确</p>
+      <p>🔒 所有作答数据 <span>本地处理</span>，不上传、不存储，隐私安全</p>
+      <p>📋 测试结果仅供 <span>自我探索</span> 参考，不构成任何心理诊断</p>
+    </div>
+    <button class="btn-start" onclick="startTest()">开始测试 →</button>
+  </div>
+
+  <!-- Question Page -->
+  <div id="questionPage" class="question-page">
+    <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+    <div id="progressText" class="progress-text"></div>
+    <div id="sectionTitle" class="section-title"></div>
+    <div id="questionText" class="question-text"></div>
+    <div id="options" class="options"></div>
+  </div>
+
+  <!-- Loading Page -->
+  <div id="loadingPage" class="loading-page">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在分析你的恋爱雷区...</div>
+    <div class="loading-sub">综合评估50道题的作答模式</div>
+  </div>
+
+  <!-- Result Page -->
+  <div id="resultPage" class="result-page"></div>
+
+</div>
+
+<script>
+const questions = [
+  // Part 1: 日常相处
+  {q:"约会时对方迟到了30分钟，以下哪种情况最让你受不了？",o:["迟到就算了，连一句真诚的道歉都没有","迟到是因为在帮一个异性朋友的忙","迟到还理直气壮地说「不就是晚了一会儿」","迟到了但全程在看手机，根本没注意到你的情绪"],s:"日常相处"},
+  {q:"你做了一顿饭，对方吃了一口说「一般吧」，你的反应？",o:["我花了两小时，你就这两个字？","他是不是在外面吃过了？跟谁？","当着我的面这么说，太不给我面子了","他连试着理解我的心意都不愿意"],s:"日常相处"},
+  {q:"伴侣把你介绍给朋友时，哪种方式最让你不舒服？",o:["随便指一下说「我对象」，没有任何认真介绍","跟某个异性朋友互动明显比跟你更热络","介绍时拿你开玩笑，让全场笑","介绍完就丢下你跟朋友聊，你全程坐冷板凳"],s:"日常相处"},
+  {q:"对方答应周末陪你看电影，临时说有事去不了，哪种理由最让你炸？",o:["「我忘了」","「一个朋友突然找我」（不说什么朋友）","「反正那电影也不好看，别去了」","「去了也没意思，在家待着吧」"],s:"日常相处"},
+  {q:"你发了一条很长的消息分享今天的心情，对方回了什么最让你心凉？",o:["「哦」","「刚在跟同事聊天没看到」","「你说这些有什么用」","发了一个表情包，没有任何文字"],s:"日常相处"},
+  {q:"你精心打扮出门，对方毫无反应，你怎么想？",o:["我花心思你完全看不到","他是不是觉得别人更好看","连最基本的认可都不给","他根本不在乎我的感受"],s:"日常相处"},
+  {q:"你们一起逛超市，哪种行为让你最窝火？",o:["你选的东西他全部否定，一定要按他的来","他接了个电话走到一旁小声讲，不让你听","在超市里大声说「你买这个干嘛，浪费钱」","你在挑东西，他已经结完自己的走了"],s:"日常相处"},
+  {q:"你生病了发消息告诉对方，哪种回复最让你寒心？",o:["「多喝热水」","「我正跟同事吃饭呢，晚点说」","「你怎么又病了」","已读不回"],s:"日常相处"},
+  {q:"伴侣朋友圈发了聚会合照，唯独没提你也在，你？",o:["我去了你不标注，我算什么","照片里那个异性是谁，站那么近","我在场你都不好意思提？","你发的动态里，我好像从不存在"],s:"日常相处"},
+  {q:"对方说「随便你」，你觉得哪种语境最让人不爽？",o:["你认真征求意见时他敷衍","你问他跟谁出去，他说「随便你信不信」","在朋友面前用「随便你」堵你的嘴","你说心情不好，他说「随便你吧」"],s:"日常相处"},
+  // Part 2: 冲突争吵
+  {q:"吵架时对方说了以下哪句话，你绝对会炸？",o:["「你说的我都没当回事」","「你以为我就没有其他选择吗」","「你就是太矫情了」","「我不想听你说这些」"],s:"冲突争吵"},
+  {q:"吵完架对方怎么处理，你最受不了？",o:["假装什么都没发生，问题一个没解决","吵完居然还跟异性朋友聊天倾诉","跟共同朋友说「她/他无理取闹」","沉默，你问什么都不回答"],s:"冲突争吵"},
+  {q:"对方道歉的方式，哪种你完全不接受？",o:["「行行行都是我的错行了吧」","「你要非这么想我也没办法」","「你能不能别这么小题大做」","「好好好对不起」然后继续刷手机"],s:"冲突争吵"},
+  {q:"你们在公共场合发生分歧，哪种情况最让你崩溃？",o:["你说的话他完全无视，自己做了决定","他当着别人的面跟异性互动来气你","当众否定你，让你下不来台","你情绪已经很明显了，他装作没看见"],s:"冲突争吵"},
+  {q:"对方翻旧账，哪种旧账最戳你？",o:["「你之前做的那件事我也没说什么」","「你以前不也跟那个人走得很近」","「你一直都这样，谁受得了你」","「我之前就跟你说过，你不听」"],s:"冲突争吵"},
+  {q:"冷战期间，对方做了什么最让你心死？",o:["你主动示好，对方不当回事","冷战期间跟异性走得近","在别人面前装受害者","你发长消息，对方只回一个字"],s:"冲突争吵"},
+  {q:"对方说「你变了」，你怎么理解这句话？",o:["我的付出你看不见，只看到变化","他是不是拿我跟别人比","他在否定我整个人","他不关心我经历了什么才变的"],s:"冲突争吵"},
+  {q:"吵架时对方摔东西，你更在意什么？",o:["吵架可以，但你这样是在否定我的立场","摔完东西就出门了，去哪了？","你用暴力姿态压制我","你宁愿摔东西也不愿意听我把话说完"],s:"冲突争吵"},
+  {q:"对方说「我忍你很久了」，你的第一反应？",o:["我做的事你从来不认可","你忍我？你跟别人倾诉过了吧","你觉得忍我很委屈？那我算什么","你不舒服为什么不早说"],s:"冲突争吵"},
+  {q:"争吵后对方说「随便你怎么想」，你？",o:["我认真在跟你沟通，你用这种话打发我","「随便我怎么想」是什么意思，有事瞒我","你是在说我无理取闹吗","我的想法你根本不在乎"],s:"冲突争吵"},
+  // Part 3: 信任边界
+  {q:"对方手机弹出一条消息，哪种情况让你最不安？",o:["你问是谁，他说「跟你没关系」","消息是一个异性名字，他迅速锁屏","他说「你看什么看」","他看了消息但没有任何分享的意愿"],s:"信任边界"},
+  {q:"对方跟异性同事出差，哪种行为越界了？",o:["出差期间几乎不联系你","朋友圈发了两人合照，没提前告诉你","你表达担忧，他说「你能不能别这么丢人」","你打电话过去，他说「在忙」就挂了"],s:"信任边界"},
+  {q:"你发现对方还在关注前任的社交账号，你？",o:["我算什么，你心里还有别人","直接红线，这不需要解释","你是觉得我不如他/她？","你不愿意放下过去，也不愿意全心对我"],s:"信任边界"},
+  {q:"对方不让你看手机，理由是「需要隐私」，你？",o:["隐私可以，但你这种态度让我觉得我不重要","隐私是借口，你一定在隐藏什么","你是不信任我会尊重你，还是看不起我","你宁可守着手机也不愿意让我安心"],s:"信任边界"},
+  {q:"对方跟前任偶尔还有联系，哪种情况你能接受？",o:["从来没有主动告诉我","任何联系都不能接受","瞒着我联系，被我发现了","联系了但从不提这事，像我不配知道"],s:"信任边界"},
+  {q:"你问对方「你爱我吗」，哪种回答最让你不满意？",o:["「别老问这种没意义的问题」","「我对你还不够好吗」（回避正面回答）","「你非要逼我说啊」","「嗯」（头都不抬）"],s:"信任边界"},
+  {q:"对方社交账号密码换了没告诉你，你？",o:["我不是你值得信任的人吗","换密码是在防我？","你觉得我会窥探你？你就这么看我","你不愿意让我进入你的世界"],s:"信任边界"},
+  {q:"你发现对方删了跟你的聊天记录，你？",o:["我们之间的话不值得保留","删了什么？在藏什么？","你觉得跟我的对话见不得人","我们的交流对你来说就这么无所谓"],s:"信任边界"},
+  {q:"对方跟朋友说你的事，哪种最让你不能忍？",o:["把你的付出当笑话讲","跟异性朋友倾诉你们的问题","当众揭你的短","说的全是你的问题，从来不提自己的错"],s:"信任边界"},
+  {q:"对方的异性朋友对他/她表示好感，对方没拒绝也没澄清，你？",o:["我的存在感在哪","不拒绝就是默认，这是底线问题","你是在享受被追的感觉吗，我在你眼里算什么","你连维护我都不愿意"],s:"信任边界"},
+  // Part 4: 情感表达
+  {q:"你伤心的时候，对方做了什么让你更伤心？",o:["说「这有什么好伤心的」","你哭的时候他在跟别人聊天","说「你能不能别这样，让人看到多不好」","安静地走开了，留你一个人"],s:"情感表达"},
+  {q:"你想跟对方分享一件对你很重要的事，他的反应是？",o:["「说重点」","边听边跟别人发消息","「这有什么好说的」","「嗯」然后转移话题"],s:"情感表达"},
+  {q:"你送了对方一份用心的礼物，哪种反应让你最受伤？",o:["放一边连拆都不拆","说「别人也送过我类似的」","当着别人的面说「这什么啊」","「哦谢谢」然后再也没有提起"],s:"情感表达"},
+  {q:"你说「我有点难过」，对方怎么回最让你失望？",o:["「难过有什么用」","「你又在想什么乱七八糟的」","「你能不能正常一点」","没有回复，过了一个小时才说「刚才在忙」"],s:"情感表达"},
+  {q:"对方从不主动说「我想你」或「我爱你」，你？",o:["我的感受从来没被确认过","他不说，是不是对别人说","我值得被明确地爱，不是猜","他大概觉得说不说都无所谓，反正我不重要"],s:"情感表达"},
+  {q:"你发朋友圈晒两个人，对方从来不点赞不评论，你？",o:["我在展示你，你连个回应都没有","他是怕谁看到？","你是觉得跟我在一起丢人吗","他根本不在意我公开表达的感情"],s:"情感表达"},
+  {q:"你主动拥抱对方，他身体僵硬或后退，你？",o:["我表达爱意你用身体拒绝","他是嫌弃我还是因为别人","连身体接触都觉得不体面？","他不愿意接受我靠近"],s:"情感表达"},
+  {q:"你写了一封很长的信给对方，他的反应？",o:["「写这么多干嘛，有事直接说」","「你该不会是在查我吧」","「你这样很夸张」","看完什么都没说"],s:"情感表达"},
+  {q:"你哭的时候，对方哪种反应最让你窒息？",o:["「哭能解决问题吗」","坐在旁边继续玩手机","「你这样真的很难看」","走过来递张纸巾然后走开"],s:"情感表达"},
+  {q:"你说「我今天好累」，他偏偏说了什么让你最心寒？",o:["「谁不累啊」","「你累成这样都不想跟我说话，那算了」","「就你矫情」","「嗯」然后继续做自己的事"],s:"情感表达"},
+  // Part 5: 深层恐惧
+  {q:"你最怕恋爱中出现的长期状态是？",o:["我一直在付出，对方觉得理所当然","关系里始终没有确定的安全感","在关系里逐渐变成卑微的那一方","明明在一起，却越来越孤独"],s:"深层恐惧"},
+  {q:"回顾你所有恋爱经历，最深的伤痛来自？",o:["认真对待的人从没认真对待我","被欺骗或背叛","在关系中失去尊严和自我","我最需要的时候对方从来不在"],s:"深层恐惧"},
+  {q:"你对「亲密」这个词的真实感受是？",o:["我不怕亲密，我怕亲密之后不被珍惜","亲密意味着交出控制权，我不知道对方会不会背叛","亲密不等于失去自我，我不允许自己跪着爱","亲密就是我一直在靠近，对方一直在后退"],s:"深层恐惧"},
+  {q:"如果恋爱中有一条你绝不妥协的底线，那是？",o:["我的付出必须被看见和认可","忠诚，没有任何灰色地带","我的人格必须被尊重，不许贬低","我的感受必须被回应，不能假装听不见"],s:"深层恐惧"},
+  {q:"你深夜独处时会想什么？",o:["我到底有没有被真正重视过","他现在在跟谁聊天","我在感情里是不是太卑微了","就算我在身边，他也当我不存在吧"],s:"深层恐惧"},
+  {q:"你最讨厌别人对你说的一句话是？",o:["「你做的这些又不是没人做过」","「你就不能大度一点吗」","「你怎么这么敏感」","「你想太多了」"],s:"深层恐惧"},
+  {q:"你理想中的恋爱，最核心的一个词是？",o:["被认可","安全","尊重","被看见"],s:"深层恐惧"},
+  {q:"你在关系里最常有的情绪是？",o:["委屈——我做的够多了，为什么不被看见","焦虑——他是不是在隐藏什么","不甘——凭什么我要低头","孤独——我好像一个人在谈两个人的恋爱"],s:"深层恐惧"},
+  {q:"如果可以改掉恋爱中的一个毛病，你会改？",o:["不再过度付出，因为付出不被珍惜","不再查对方手机，因为查了只会更焦虑","不再硬撑着不肯低头，因为太累","不再期待对方回应，因为期待只会失望"],s:"深层恐惧"},
+  {q:"你最不想在恋爱里成为哪种人？",o:["一直在做却一直不被认可的人","被蒙在鼓里最后一个知道真相的人","卑微到失去自我的人","明明在关系里却像透明人一样的人"],s:"深层恐惧"}
+];
+
+const typeInfo = {
+  A: { name:"价值否定型", icon:"💎", color:"var(--diamond)", slogan:"「我做了这么多，你看不见吗？」" },
+  B: { name:"忠诚红线型", icon:"⚡", color:"var(--lightning)", slogan:"「要么透明，要么别来。」" },
+  C: { name:"尊严守护型", icon:"👑", color:"var(--crown)", slogan:"「我可以爱你，但不能跪着爱你。」" },
+  D: { name:"情感忽视型", icon:"🌊", color:"var(--wave)", slogan:"「我就在你面前，你却看不到我。」" }
+};
+
+const freeResults = {
+  A: "你的核心雷区是「付出被视而不见」。你不需要对方回报等价的东西，你需要的只是被看见——一句「谢谢」、一个认真的回应、一次主动的肯定。但恰恰是这些最简单的东西，你最常得不到。你在关系里有一个刻度盘，精确记录每一份投入。你忍得了辛苦，忍不了「我做的这一切，在你眼里什么都不是」。这种心寒是慢性的，积累到某一刻会突然崩塌，而对方往往不知道发生了什么。",
+  B: "你的核心雷区是「忠诚边界被模糊」。你对忠诚的定义比大多数人更严格——不只是「不出轨」，还包括不暧昧、不隐瞒、不给任何人留想象空间。你需要的是百分之百的确定感：我是唯一的，边界是清晰的，没有灰色地带。你不是控制欲强，是对不确定性零容忍。你宁可提前撤退，也不愿在不确定中慢慢消耗。你有一个极灵敏的「异常雷达」，微妙的语气变化、不寻常的沉默，你都能第一时间捕捉到。",
+  C: "你的核心雷区是「在关系里被矮化」。贬低、比较、当众否定——这些行为对你来说远不只是「说话方式的问题」，而是对你整个人格的否定。你捍卫的不是某个观点，是你在关系里的平等地位。你宁可冷脸离开，也不愿跪着被爱。你可能在外人眼中显得倔强，但真相是：你见过太多人在感情里失去自我，你早就下定决心不做那种人。你的底线不是矫情，是尊严。",
+  D: "你的核心雷区是「情感回应的缺失」。你不需要对方24小时陪伴，你需要的是——当你表达情绪的时候，对方接住了。一个敷衍的「嗯」、一次沉默的已读、一个走开的背影，对你来说不是小疏忽，是「我在这段关系里不重要」的确认。你最怕的不是争吵，是在关系里感到孤独。吵架至少证明对方还在意，忽视才让人真的绝望。你很可能不擅长直接说出这个需求，而是用退缩来等待对方察觉。"
+};
+
+let answers = [];
+let currentQ = 0;
+
+function startTest() {
+  document.getElementById('startPage').style.display = 'none';
+  document.getElementById('questionPage').style.display = 'block';
+  showQuestion(0);
+}
+
+function showQuestion(idx) {
+  currentQ = idx;
+  const q = questions[idx];
+  const partNum = Math.floor(idx/10) + 1;
+  const partNames = ["","日常相处","冲突争吵","信任边界","情感表达","深层恐惧"];
+  const secTitle = `第${partNum}部分 · ${partNames[partNum]}`;
+
+  document.getElementById('progressFill').style.width = ((idx+1)/questions.length*100)+'%';
+  document.getElementById('progressText').textContent = `${idx+1} / ${questions.length}`;
+  document.getElementById('sectionTitle').textContent = secTitle;
+  document.getElementById('questionText').textContent = q.q;
+
+  const letters = ['A','B','C','D'];
+  const optsHtml = q.o.map((opt, i) => `
+    <button class="option-btn" onclick="selectOption(${idx}, '${letters[i]}')">
+      <span class="option-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+  document.getElementById('options').innerHTML = optsHtml;
+
+  document.getElementById('questionPage').classList.add('fade-in');
+  setTimeout(() => document.getElementById('questionPage').classList.remove('fade-in'), 400);
+}
+
+function selectOption(qIdx, letter) {
+  answers[qIdx] = letter;
+  // visual feedback
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((b,i) => {
+    if(['A','B','C','D'][i] === letter) b.classList.add('selected');
+    else b.classList.remove('selected');
+  });
+  // auto next after short delay
+  setTimeout(() => {
+    if(qIdx < questions.length - 1) {
+      showQuestion(qIdx + 1);
+    } else {
+      showLoading();
+    }
+  }, 350);
+}
+
+function showLoading() {
+  document.getElementById('questionPage').style.display = 'none';
+  document.getElementById('loadingPage').style.display = 'block';
+  setTimeout(showResult, 2500);
+}
+
+function showResult() {
+  document.getElementById('loadingPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+
+  // calculate scores
+  const scores = {A:0, B:0, C:0, D:0};
+  answers.forEach(a => scores[a]++);
+  const maxType = Object.keys(scores).reduce((a,b) => scores[a]>scores[b]?a:b);
+  const info = typeInfo[maxType];
+
+  const scoresHtml = Object.keys(typeInfo).map(k => `
+    <div class="score-card ${k===maxType?'active':''}">
+      <div class="icon">${typeInfo[k].icon}</div>
+      <div class="name">${typeInfo[k].name}</div>
+      <div class="value">${scores[k]}题</div>
+    </div>
+  `).join('');
+
+  document.getElementById('resultPage').innerHTML = `
+    <div class="fade-in">
+      <div class="result-badge">${info.icon}</div>
+      <div class="result-type" style="color:${info.color}">${info.name}</div>
+      <div class="result-slogan">${info.slogan}</div>
+      <div class="result-scores">${scoresHtml}</div>
+      <div class="free-result">
+        <h3>📌 免费解读</h3>
+        <p>${freeResults[maxType]}</p>
+      </div>
+      <div class="pay-section">
+        <h3>🔓 解锁专业版深度报告</h3>
+        <div class="price-line">
+          <span class="price-original">¥49.9</span>
+          <span class="price-current">¥9.9</span>
+          <span class="price-tag">限时优惠</span>
+        </div>
+        <ul>
+          <li>你的<strong>雷区触发机制</strong>完整拆解——为什么别人没事，偏偏这件事让你崩溃</li>
+          <li>基于你50道作答的<strong>选项推理逻辑</strong>——逐步还原你的心理反应路径</li>
+          <li>你在亲密关系中的<strong>深层模式分析</strong>——包括你最容易掉入的关系陷阱</li>
+          <li>针对你类型的<strong>专属成长建议</strong>——不是鸡汤，是真正可操作的方向</li>
+          <li>约 <strong>3000+ 字</strong>专业深度报告，立即可读</li>
+        </ul>
+        <button class="btn-pay" onclick="handlePay(event)">立即解锁 · ¥9.9</button>
+        <p class="pay-note">🔐 添加微信转账即可获取，1分钟内发送报告</p>
+      </div>
+      <div class="brand">
+        <p style="font-size:11px;color:#555">本测试依据依恋理论与关系心理学设计，经多轮专业校验</p>
+        <p style="margin-top:4px;font-size:11px;color:#444">仅供自我探索参考，不构成心理诊断</p>
+      </div>
+    </div>
+  `;
+}
+
+function handlePay(e) {
+  e.preventDefault();
+  // 付费方式：引导用户添加微信转账9.9元，转账后发送专业版报告
+  // 办理个体户执照后，可替换为微信支付JSAPI自动付款
+  const WECHAT_ID = 'YOUR_WECHAT_ID'; // ← 替换为你的微信号
+  alert('解锁专业版深度报告：\n\n1. 添加微信 ' + WECHAT_ID + '\n2. 转账 9.9 元\n3. 发送「雷区测试+你的类型」\n4. 立即获取专属深度报告\n\n⚡ 限时优惠价 9.9 元（原价 49.9 元）');
+}
+</script>
+</body>
+</html>
